@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>دارك لاند</title>
-<meta name="claude:search" content="كتالوج أحذية دارك لاند في طنطا: تبدأ بمقاسك، وبعدين تختار اللون، وتشوف كل الموديلات المتاحة بصورها. أرضية رملي دافية وحروف طينية، كروت مدوّرة وشريط صور بيتحرك بالعرض، وتفاصيل الموديل بتطلع من الجنب. مفيش طلب أونلاين، الطلب من الفرع بالكود.">
+<meta name="claude:search" content="كتالوج أحذية دارك لاند في طنطا: تبدأ بمقاسك، وبعدين تختار اللون، وتشوف كل الموديلات المتاحة بصورها. أرضية رملي دافية وحروف طينية، كروت مدوّرة وشريط صور بيتحرك بالعرض، وتفاصيل الموديل بتطلع من الجنب. بالأسعار والخصومات. مفيش طلب أونلاين، الطلب من الفرع بالكود.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@300;400;600;800&family=Archivo+Black&display=swap" rel="stylesheet">
 <style>
@@ -71,6 +71,8 @@ h2{font-weight:800;font-size:clamp(26px,3.6vw,36px);line-height:1.15;margin:0 0 
 .it b{font:20px/1 "Archivo Black"}
 .dots{display:flex}
 .dots i{width:16px;height:16px;border-radius:50%;margin-inline-start:-5px;box-shadow:0 0 0 2px var(--bg)}
+.it .pp{display:flex;gap:8px;align-items:baseline}.it .pp b{font:18px/1 "Archivo Black";color:var(--clay)}.it .pp s{font-size:13px;color:var(--mute)}
+.offers{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.offers div{background:var(--card);border-radius:18px;padding:12px;display:grid;gap:4px;align-content:start}.offers div:first-child{background:var(--clay);color:#fff}.offers b{font:22px/1 "Archivo Black";white-space:nowrap}.offers span{font-size:12px;line-height:1.4}.offers s{font-size:12px;opacity:.8}
 .it .s{font-size:13px;color:var(--mute)}
 .more{display:flex;justify-content:center;margin-top:24px}
 .empty{grid-column:1/-1;padding:40px;text-align:center;color:var(--mute);background:var(--card);border-radius:var(--r)}
@@ -173,6 +175,8 @@ footer{padding:26px 0 90px;color:var(--mute);font-size:14px;text-align:center}
     <div class="th" id="pth"></div>
     <div class="pin">
       <h3 id="pcode"></h3>
+      <div class="offers" id="poff"></div>
+      <p class="k" id="pcond"></p>
       <p class="k">الألوان</p><div class="cl" id="pcl"></div>
       <p class="k">المقاسات المتاحة للون ده</p><div class="ss" id="pss"></div>
       <div id="pcta"></div>
@@ -191,6 +195,7 @@ const $=s=>document.querySelector(s);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"})[c]);
 const cn=c=>c.split("-").map(t=>AR[t]||t).join(" و");
 const sw=c=>{const p=c.split("-").map(t=>HEX[t]||"#999");return p.length>1?`linear-gradient(135deg,${p[0]} 50%,${p[1]} 50%)`:p[0]};
+const egp=n=>n.toLocaleString("ar-EG")+" جنيه";
 const src=f=>"images/"+encodeURIComponent(f);
 let D={models:[]},size=null,color=null,only=true,n=16;
 try{size=localStorage.getItem("dl-size")}catch{}
@@ -203,7 +208,7 @@ function draw(){const L=list();
   $("#res").textContent=L.length?`${L.length} موديل`:"";
   $("#lead").textContent=size?`الموديلات اللي فيها مقاس ${size} في الفرع.`:"كل الموديلات اللي في الفرع دلوقتي.";
   $("#book").innerHTML=L.length?L.slice(0,n).map(m=>{const p=pic(m,color),ok=m.colors.filter(fits);
-    return `<button class="it" data-f="${esc(m.f)}"><div class="im">${p?`<img loading="lazy" src="${src(p)}" alt="${esc(m.code)}">`:`<span class="ph">${esc(m.code)}</span><span class="wait">الصورة جاية</span>`}</div><div class="row"><b>${esc(m.code)}</b><span class="dots">${ok.slice(0,5).map(k=>`<i style="background:${sw(k.c)}"></i>`).join("")}</span></div><span class="s">${ok.length} لون${size?` بمقاس ${esc(size)}`:""}</span></button>`}).join(""):`<div class="empty">مفيش حاجة بالمقاس واللون دول دلوقتي. جرّب لون تاني.</div>`;
+    return `<button class="it" data-f="${esc(m.f)}"><div class="im">${p?`<img loading="lazy" src="${src(p)}" alt="${esc(m.code)}">`:`<span class="ph">${esc(m.code)}</span><span class="wait">الصورة جاية</span>`}</div><div class="row"><b>${esc(m.code)}</b><span class="dots">${ok.slice(0,5).map(k=>`<i style="background:${sw(k.c)}"></i>`).join("")}</span></div>${m.p?`<span class="pp"><b>${egp(m.p.a)}</b>${m.p.b>m.p.a?`<s>${egp(m.p.b)}</s>`:""}</span>`:""}<span class="s">${ok.length} لون${size?` بمقاس ${esc(size)}`:""}</span></button>`}).join(""):`<div class="empty">مفيش حاجة بالمقاس واللون دول دلوقتي. جرّب لون تاني.</div>`;
   $("#more").hidden=L.length<=n;}
 function chips(){const S=new Set,C={};D.models.forEach(m=>m.colors.forEach(k=>{k.s.forEach(x=>S.add(x));k.c.split("-").forEach(x=>{if(AR[x])C[x]=(C[x]||0)+1})}));
   const ss=[...S].sort((a,b)=>a-b);if(size&&!ss.includes(size))size=null;
@@ -214,6 +219,10 @@ let cur,ci,ii;
 function open(f){cur=D.models.find(m=>m.f===f);if(!cur)return;ci=cur.colors.findIndex(k=>fits(k)&&k.img.length);if(ci<0)ci=Math.max(0,cur.colors.findIndex(k=>k.img.length));ii=0;paint();$("#sheet").classList.add("on");document.body.style.overflow="hidden";$("#pc").focus();history.replaceState(null,"","#m-"+cur.f)}
 function shut(){$("#sheet").classList.remove("on");document.body.style.overflow="";history.replaceState(null,""," ")}
 function paint(){const k=cur.colors[ci];$("#pcode").textContent=cur.code;
+  const P=cur.p;$("#poff").hidden=!P;$("#pcond").textContent="";if(P){let h=`<div><span>سعرك النهارده</span><b>${egp(P.a)}</b>${P.b>P.a?`<s>بدل ${egp(P.b)}</s>`:""}</div>`;
+    h+=P.t&&P.t<P.a?`<div><span>لو خدت اتنين، القطعة بـ</span><b>${egp(P.t)}</b></div>`:"";
+    h+=P.o&&P.o<P.a?`<div><span>لو اشتريت مننا قبل كده</span><b>${egp(P.o)}</b></div>`:"";
+    $("#poff").innerHTML=h;$("#pcond").textContent=[P.o&&P.o<P.a&&P.c?"العميل القديم: "+P.c:"",P.n,P.e?"العرض ساري لحد "+P.e:""].filter(Boolean).join(" · ")}
   $("#pim").innerHTML=k.img.length?`<img src="${src(k.img[ii])}" alt="${esc(cur.code+" "+cn(k.c))}">`:`<span class="ph">${esc(cur.code)}</span>`;
   $("#pth").innerHTML=cur.colors.flatMap((c,a)=>c.img.map((p,b)=>`<button data-a="${a}" data-b="${b}" aria-current="${a===ci&&b===ii}" aria-label="${esc(cn(c.c))}"><img loading="lazy" src="${src(p)}" alt=""></button>`)).join("");
   $("#pcl").innerHTML=cur.colors.map((c,a)=>`<button data-a="${a}" aria-pressed="${a===ci}"><i style="background:${sw(c.c)}"></i>${esc(cn(c.c))}</button>`).join("");
