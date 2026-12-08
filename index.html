@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>دارك لاند</title>
+<meta name="claude:search" content="كتالوج أحذية دارك لاند في طنطا: تبدأ بمقاسك، وبعدين تختار اللون، وتشوف كل الموديلات المتاحة بصورها. أرضية رملي دافية وحروف طينية، كروت مدوّرة وشريط صور بيتحرك بالعرض، وتفاصيل الموديل بتطلع من الجنب. مفيش طلب أونلاين، الطلب من الفرع بالكود.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@300;400;600;800&family=Archivo+Black&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a young street-style shop, friendly, quick, a little playful
+   IDEA: a fitting stool: you start from your size, then your colour, then the pair; the shop works around your foot
+   PICTURE: a big swipeable rail of real shoes under a giant size dial
+   COLOUR and TYPE: warm sand ground, clay red and deep charcoal; Alexandria for Arabic, Archivo Black for codes; round, soft shapes
+   LAYOUT: size dial first, colour row, rail, two-column lookbook, side sheet for a model, branch card, bottom tab bar on phones */
+:root{color-scheme:light;--bg:#efe8dc;--ink:#231f1c;--soft:#e4dacb;--card:#f8f4ec;--clay:#b8472a;--clay2:#d9734f;--mute:#6f655b;--r:22px}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:70px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 "Alexandria",system-ui,sans-serif;overflow-x:clip;padding-bottom:env(safe-area-inset-bottom)}
+button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--clay);outline-offset:3px;border-radius:12px}
+.w{max-width:1180px;margin:0 auto;padding:0 max(4vw,16px)}
+.top{position:sticky;top:0;z-index:30;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px)}
+.top .w{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;min-height:64px}
+.mark{grid-column:2;font:28px/1 "Archivo Black",sans-serif;letter-spacing:-.01em;text-decoration:none;display:flex;align-items:center;gap:8px}
+.mark i{width:12px;height:12px;border-radius:50%;background:var(--clay)}
+.tl{display:flex;gap:6px;justify-content:flex-start}
+.tr{display:flex;justify-content:flex-end}
+.pill{min-height:44px;padding:0 16px;border-radius:999px;background:var(--ink);color:var(--bg);font-weight:600;font-size:14px;display:inline-flex;align-items:center;gap:8px;text-decoration:none}
+.pill.l{background:var(--card);color:var(--ink)}
+.tl a{font-size:14px;text-decoration:none;padding:10px;font-weight:600}
+.dial{padding:clamp(20px,4vw,44px) 0 10px;text-align:center}
+.dial h1{font-weight:800;font-size:clamp(34px,6vw,58px);line-height:1.25;margin:0;text-wrap:balance}
+.dial h1 span{color:var(--clay)}
+.dial p{margin:16px auto 22px;color:var(--mute);max-width:32em}
+.sizes{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+.sz{width:64px;height:64px;border-radius:50%;background:var(--card);font:22px/1 "Archivo Black",sans-serif;box-shadow:inset 0 0 0 2px var(--soft);transition:transform .15s}
+.sz:hover{transform:translateY(-2px)}
+.sz[aria-pressed=true]{background:var(--clay);color:#fff;box-shadow:none}
+.sz.any{font:600 14px "Alexandria";width:auto;padding:0 18px;border-radius:999px}
+.rail{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding:26px max(4vw,16px) 12px;scrollbar-width:none}
+.rail::-webkit-scrollbar{display:none}
+.slide{flex:0 0 clamp(240px,34vw,380px);scroll-snap-align:center;border-radius:var(--r);overflow:hidden;position:relative;background:var(--soft);aspect-ratio:4/5;text-align:start;padding:0}
+.slide img{width:100%;height:100%;object-fit:cover;display:block}
+.slide span{position:absolute;inset:auto 14px 14px 14px;display:flex;justify-content:space-between;align-items:end;color:#fff;font:26px/1 "Archivo Black";text-shadow:0 2px 12px rgba(0,0,0,.5)}
+.slide small{font:600 13px "Alexandria";background:var(--clay);padding:4px 10px;border-radius:999px;text-shadow:none}
+.railnav{display:flex;gap:8px;justify-content:center;margin-bottom:6px}
+.railnav button{width:44px;height:44px;border-radius:50%;background:var(--card);font-size:20px}
+section{padding:clamp(28px,4vw,52px) 0}
+h2{font-weight:800;font-size:clamp(26px,3.6vw,36px);line-height:1.15;margin:0 0 6px}
+.lead{color:var(--mute);margin:0 0 18px}
+.colors{display:flex;gap:14px;overflow-x:auto;padding:4px 2px 10px}
+.col{display:grid;justify-items:center;gap:6px;font-size:13px;font-weight:600;flex:none;min-width:64px}
+.col b{width:54px;height:54px;border-radius:50%;display:block;box-shadow:inset 0 0 0 1px rgba(0,0,0,.15),0 0 0 3px var(--bg)}
+.col[aria-pressed=true] b{box-shadow:inset 0 0 0 1px rgba(0,0,0,.15),0 0 0 3px var(--bg),0 0 0 6px var(--clay)}
+.bar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:8px 0 16px}
+.bar input{flex:1 1 220px;min-height:50px;border-radius:999px;border:0;background:var(--card);padding:0 20px;font:16px "Alexandria";color:var(--ink)}
+.tog{min-height:44px;border-radius:999px;padding:0 16px;background:var(--card);font-weight:600;font-size:14px}
+.tog[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.res{font-size:14px;color:var(--mute)}
+.book{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
+.it{text-align:start;padding:0;display:grid;gap:8px}
+.it .im{border-radius:var(--r);overflow:hidden;aspect-ratio:1;background:var(--soft);position:relative}
+.it:nth-child(8n+1) .im,.it:nth-child(8n+6) .im{aspect-ratio:4/5}
+.it img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .4s}
+.it:hover img{transform:scale(1.04)}
+.it .ph{position:absolute;inset:0;display:grid;place-items:center;font:30px "Archivo Black";color:var(--mute);background:radial-gradient(circle at 30% 30%,var(--card),var(--soft))}
+.it .wait{position:absolute;top:10px;inset-inline-start:10px;font-size:12px;background:var(--card);padding:3px 10px;border-radius:999px}
+.it .row{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.it b{font:20px/1 "Archivo Black"}
+.dots{display:flex}
+.dots i{width:16px;height:16px;border-radius:50%;margin-inline-start:-5px;box-shadow:0 0 0 2px var(--bg)}
+.it .s{font-size:13px;color:var(--mute)}
+.more{display:flex;justify-content:center;margin-top:24px}
+.empty{grid-column:1/-1;padding:40px;text-align:center;color:var(--mute);background:var(--card);border-radius:var(--r)}
+.visit{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:18px}
+.vcard{background:var(--ink);color:var(--bg);border-radius:var(--r);padding:clamp(22px,3vw,36px);display:grid;gap:12px;align-content:start}
+.vcard h2{color:var(--bg)}
+.vcard p{margin:0;opacity:.85}
+.vcard .pill{background:var(--clay);color:#fff;justify-self:start}
+.how{background:var(--card);border-radius:var(--r);padding:clamp(22px,3vw,36px);display:grid;gap:14px}
+.how div{display:flex;gap:14px;align-items:flex-start}
+.how em{font:normal 22px/1 "Archivo Black";color:var(--clay);flex:none;width:28px}
+footer{padding:26px 0 90px;color:var(--mute);font-size:14px;text-align:center}
+.sheet{position:fixed;inset:0;z-index:60;display:none}
+.sheet.on{display:block}
+.sheet .bg{position:absolute;inset:0;background:rgba(35,31,28,.55)}
+.panel{position:absolute;top:0;bottom:0;inset-inline-start:0;width:min(520px,100%);background:var(--bg);overflow:auto;padding:0 0 30px;animation:in .25s ease-out}
+@keyframes in{from{transform:translateX(40px);opacity:0}}
+.panel .im{aspect-ratio:1;background:var(--soft);position:relative}
+.panel .im img{width:100%;height:100%;object-fit:cover;display:block}
+.panel .im .ph{position:absolute;inset:0;display:grid;place-items:center;font:44px "Archivo Black";color:var(--mute)}
+.close{position:absolute;top:12px;inset-inline-end:12px;width:44px;height:44px;border-radius:50%;background:var(--bg);font-size:22px;z-index:2}
+.pin{padding:20px max(5vw,20px);display:grid;gap:14px}
+.pin h3{margin:0;font:44px/1 "Archivo Black"}
+.th{display:flex;gap:8px;overflow-x:auto;padding:10px max(5vw,20px) 0;scroll-snap-type:x mandatory}
+.th button{flex:none;width:68px;height:68px;border-radius:14px;overflow:hidden;padding:0;scroll-snap-align:start;box-shadow:inset 0 0 0 2px transparent}
+.th button[aria-current=true]{outline:3px solid var(--clay);outline-offset:-3px}
+.th img{width:100%;height:100%;object-fit:cover}
+.cl{display:flex;gap:8px;flex-wrap:wrap}
+.cl button{min-height:44px;border-radius:999px;padding:0 14px 0 10px;background:var(--card);display:inline-flex;align-items:center;gap:8px;font-weight:600;font-size:14px}
+.cl button i{width:20px;height:20px;border-radius:50%;box-shadow:inset 0 0 0 1px rgba(0,0,0,.2)}
+.cl button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.ss{display:flex;gap:8px;flex-wrap:wrap}
+.ss span{width:52px;height:52px;border-radius:50%;display:grid;place-items:center;background:var(--card);font:18px "Archivo Black"}
+.ss span.me{background:var(--clay);color:#fff}
+.k{font-size:13px;color:var(--mute);margin:0}
+.tabs{display:none}
+.toast{position:fixed;bottom:84px;left:50%;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:999px;font-weight:600;opacity:0;transition:opacity .2s;pointer-events:none;z-index:80}
+.toast.on{opacity:1}
+@media(max-width:900px){.book{grid-template-columns:repeat(3,minmax(0,1fr))}.visit{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.tl{display:none}.top .w{grid-template-columns:auto 1fr}.mark{grid-column:1}.book{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.sz{width:52px;height:52px;font-size:18px}
+.tabs{display:flex;position:fixed;bottom:0;left:0;right:0;z-index:40;background:var(--ink);padding:8px 8px calc(8px + env(safe-area-inset-bottom));justify-content:space-around}
+.tabs a{color:var(--bg);text-decoration:none;font-size:13px;font-weight:600;min-height:44px;display:grid;place-items:center;padding:0 10px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<header class="top"><div class="w">
+  <nav class="tl"><a href="#shop">الموديلات</a><a href="#visit">الفرع</a></nav>
+  <a class="mark" href="#top"><i></i>DARK LAND</a>
+  <div class="tr"><a class="pill" href="#visit">زورنا</a></div>
+</div></header>
+
+<main id="top">
+<div class="w dial">
+  <h1>ابدأ <span>بمقاسك</span>،<br>والباقي علينا</h1>
+  <p>اختار مقاسك ونوريك بس الموديلات اللي متاحة بيه في الفرع.</p>
+  <div class="sizes" id="sizes"></div>
+</div>
+<div class="rail" id="rail" aria-label="موديلات مختارة"></div>
+<div class="railnav"><button id="rp" aria-label="اللي قبله">→</button><button id="rn" aria-label="اللي بعده">←</button></div>
+
+<section id="shop"><div class="w">
+  <h2>اختار لونك</h2>
+  <p class="lead" id="lead">كل الموديلات اللي في الفرع دلوقتي.</p>
+  <div class="colors" id="colors"></div>
+  <div class="bar">
+    <input id="q" type="search" placeholder="عندك كود؟ اكتبه هنا، مثلاً OLA" aria-label="دوّر بالكود">
+    <button class="tog" id="ph" aria-pressed="true">اللي ليه صور بس</button>
+    <span class="res" id="res"></span>
+  </div>
+  <div class="book" id="book"></div>
+  <div class="more"><button class="pill" id="more" hidden>شوف أكتر</button></div>
+</div></section>
+
+<section id="visit"><div class="w visit">
+  <div class="vcard">
+    <h2>تعالى جرّب</h2>
+    <p>طنطا، شارع عمر بن عبد العزيز مع شارع عمرو بن العاص، جنب مستشفى الرحاب.</p>
+    <a class="pill" href="https://www.google.com/maps/search/?api=1&query=%D8%B4%D8%A7%D8%B1%D8%B9+%D8%B9%D9%85%D8%B1+%D8%A8%D9%86+%D8%B9%D8%A8%D8%AF+%D8%A7%D9%84%D8%B9%D8%B2%D9%8A%D8%B2+%D9%85%D8%B9+%D8%B9%D9%85%D8%B1%D9%88+%D8%A8%D9%86+%D8%A7%D9%84%D8%B9%D8%A7%D8%B5+%D8%B7%D9%86%D8%B7%D8%A7">افتح الخريطة</a>
+    <span id="wa"></span>
+  </div>
+  <div class="how">
+    <div><em>1</em><span><b>اختار الموديل واللون</b><br>الكود مكتوب على كل صورة.</span></div>
+    <div><em>2</em><span><b>اتأكد من مقاسك</b><br>المقاسات حسب آخر تحديث للمخزن.</span></div>
+    <div><em>3</em><span><b>قول الكود في الفرع</b><br>مفيش طلب أونلاين، الفرع بيجهزهولك.</span></div>
+  </div>
+</div></section>
+</main>
+<footer>دارك لاند، طنطا · <span id="upd"></span></footer>
+<nav class="tabs"><a href="#top">مقاسك</a><a href="#shop">الموديلات</a><a href="#visit">الفرع</a></nav>
+
+<div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-label="تفاصيل الموديل">
+  <div class="bg" id="sbg"></div>
+  <div class="panel">
+    <div class="im" id="pim"></div>
+    <button class="close" id="pc" aria-label="اقفل">×</button>
+    <div class="th" id="pth"></div>
+    <div class="pin">
+      <h3 id="pcode"></h3>
+      <p class="k">الألوان</p><div class="cl" id="pcl"></div>
+      <p class="k">المقاسات المتاحة للون ده</p><div class="ss" id="pss"></div>
+      <div id="pcta"></div>
+      <p class="k">المقاسات حسب آخر تحديث للمخزن وممكن تخلص، اتأكد من الفرع.</p>
+    </div>
+  </div>
+</div>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+{
+const CONFIG={whatsapp:"",updated:"ديسمبر 2026"};
+const AR={BLACK:"أسود",WHITE:"أبيض",GRAY:"رمادي",BEIGE:"بيج",NAVY:"كحلي",BLUE:"أزرق",RED:"أحمر",BROWN:"بني",KHAKI:"كاكي",GREEN:"أخضر",BURGUNDY:"نبيتي",YELLOW:"أصفر",CAMEL:"جملي",COFFEE:"قهوة",HAVANA:"هافان",ORANGE:"برتقالي",PINK:"بمبي",SILVER:"فضي",TURQUOISE:"تركواز",OLIVE:"زيتي",GOLD:"دهبي",LEMON:"ليموني",MAUVE:"موف",NEON:"نيون","LIGHT BROWN":"بني فاتح"};
+const HEX={BLACK:"#1b1b1b",WHITE:"#fbfaf7",GRAY:"#8d8f93",BEIGE:"#d8c4a0",NAVY:"#1f2b47",BLUE:"#2f6fd1",RED:"#c8202b",BROWN:"#6b4226",KHAKI:"#a89a6a",GREEN:"#2e7d4f",BURGUNDY:"#6d1a2a",YELLOW:"#f2c500",CAMEL:"#c19a6b",COFFEE:"#4b3526",HAVANA:"#7b4a2e",ORANGE:"#e8731a",PINK:"#e7a1b6",SILVER:"#c0c0c0",TURQUOISE:"#2bb3a8",OLIVE:"#6b6b2e",GOLD:"#c9a23a",LEMON:"#e9e36b",MAUVE:"#b39ab8",NEON:"#c6f432","LIGHT BROWN":"#a47551"};
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"})[c]);
+const cn=c=>c.split("-").map(t=>AR[t]||t).join(" و");
+const sw=c=>{const p=c.split("-").map(t=>HEX[t]||"#999");return p.length>1?`linear-gradient(135deg,${p[0]} 50%,${p[1]} 50%)`:p[0]};
+const src=f=>"images/"+encodeURIComponent(f);
+let D={models:[]},size=null,color=null,only=true,n=16;
+try{size=localStorage.getItem("dl-size")}catch{}
+const toast=t=>{const e=$("#toast");e.textContent=t;e.classList.add("on");clearTimeout(toast.t);toast.t=setTimeout(()=>e.classList.remove("on"),1800)};
+const pic=(m,c)=>{for(const k of m.colors)if((!c||k.c.split("-").includes(c))&&k.img.length)return k.img[0];return null};
+const fits=k=>(!size||k.s.includes(size))&&(!color||k.c.split("-").includes(color));
+function list(){const q=$("#q").value.trim().toUpperCase().replace(/\//g,"-");
+  return D.models.filter(m=>(!q||m.f.includes(q)||m.code.toUpperCase().includes(q))&&m.colors.some(fits)&&(!only||pic(m,color)))}
+function draw(){const L=list();
+  $("#res").textContent=L.length?`${L.length} موديل`:"";
+  $("#lead").textContent=size?`الموديلات اللي فيها مقاس ${size} في الفرع.`:"كل الموديلات اللي في الفرع دلوقتي.";
+  $("#book").innerHTML=L.length?L.slice(0,n).map(m=>{const p=pic(m,color),ok=m.colors.filter(fits);
+    return `<button class="it" data-f="${esc(m.f)}"><div class="im">${p?`<img loading="lazy" src="${src(p)}" alt="${esc(m.code)}">`:`<span class="ph">${esc(m.code)}</span><span class="wait">الصورة جاية</span>`}</div><div class="row"><b>${esc(m.code)}</b><span class="dots">${ok.slice(0,5).map(k=>`<i style="background:${sw(k.c)}"></i>`).join("")}</span></div><span class="s">${ok.length} لون${size?` بمقاس ${esc(size)}`:""}</span></button>`}).join(""):`<div class="empty">مفيش حاجة بالمقاس واللون دول دلوقتي. جرّب لون تاني.</div>`;
+  $("#more").hidden=L.length<=n;}
+function chips(){const S=new Set,C={};D.models.forEach(m=>m.colors.forEach(k=>{k.s.forEach(x=>S.add(x));k.c.split("-").forEach(x=>{if(AR[x])C[x]=(C[x]||0)+1})}));
+  const ss=[...S].sort((a,b)=>a-b);if(size&&!ss.includes(size))size=null;
+  $("#sizes").innerHTML=`<button class="sz any" data-s="" aria-pressed="${!size}">أي مقاس</button>`+ss.map(s=>`<button class="sz" data-s="${s}" aria-pressed="${s===size}">${s}</button>`).join("");
+  $("#colors").innerHTML=`<button class="col" data-c="" aria-pressed="true"><b style="background:conic-gradient(#1b1b1b 0 25%,#fbfaf7 0 50%,#8d8f93 0 75%,#d8c4a0 0)"></b>الكل</button>`+Object.keys(C).sort((a,b)=>C[b]-C[a]).map(c=>`<button class="col" data-c="${c}" aria-pressed="false"><b style="background:${HEX[c]}"></b>${AR[c]}</button>`).join("");}
+function rail(){$("#rail").innerHTML=D.models.filter(m=>pic(m)).slice(0,10).map(m=>`<button class="slide" data-f="${esc(m.f)}"><img src="${src(pic(m))}" alt="${esc(m.code)}"><span>${esc(m.code)}<small>${m.colors.length} لون</small></span></button>`).join("")}
+let cur,ci,ii;
+function open(f){cur=D.models.find(m=>m.f===f);if(!cur)return;ci=cur.colors.findIndex(k=>fits(k)&&k.img.length);if(ci<0)ci=Math.max(0,cur.colors.findIndex(k=>k.img.length));ii=0;paint();$("#sheet").classList.add("on");document.body.style.overflow="hidden";$("#pc").focus();history.replaceState(null,"","#m-"+cur.f)}
+function shut(){$("#sheet").classList.remove("on");document.body.style.overflow="";history.replaceState(null,""," ")}
+function paint(){const k=cur.colors[ci];$("#pcode").textContent=cur.code;
+  $("#pim").innerHTML=k.img.length?`<img src="${src(k.img[ii])}" alt="${esc(cur.code+" "+cn(k.c))}">`:`<span class="ph">${esc(cur.code)}</span>`;
+  $("#pth").innerHTML=cur.colors.flatMap((c,a)=>c.img.map((p,b)=>`<button data-a="${a}" data-b="${b}" aria-current="${a===ci&&b===ii}" aria-label="${esc(cn(c.c))}"><img loading="lazy" src="${src(p)}" alt=""></button>`)).join("");
+  $("#pcl").innerHTML=cur.colors.map((c,a)=>`<button data-a="${a}" aria-pressed="${a===ci}"><i style="background:${sw(c.c)}"></i>${esc(cn(c.c))}</button>`).join("");
+  $("#pss").innerHTML=k.s.length?k.s.map(s=>`<span class="${s===size?"me":""}">${esc(s)}</span>`).join(""):`<p class="k">اسأل في الفرع</p>`;
+  const msg=`عايز أسأل على ${cur.code} لون ${cn(k.c)}${size?" مقاس "+size:""}`;
+  $("#pcta").innerHTML=(CONFIG.whatsapp?`<a class="pill" style="background:var(--clay);color:#fff" href="https://wa.me/${CONFIG.whatsapp}?text=${encodeURIComponent(msg)}">اسأل على واتساب</a> `:"")+`<button class="pill ${CONFIG.whatsapp?"l":""}" id="cp">انسخ الكود</button>`;}
+function init(){chips();rail();draw();$("#upd").textContent="آخر تحديث للمخزن: "+CONFIG.updated;
+  if(CONFIG.whatsapp)$("#wa").innerHTML=`<a class="pill" style="background:var(--bg);color:var(--ink)" href="https://wa.me/${CONFIG.whatsapp}">كلّمنا واتساب</a>`;
+  const h=location.hash;if(h.startsWith("#m-"))open(decodeURIComponent(h.slice(3)));}
+$("#sizes").addEventListener("click",e=>{const b=e.target.closest("[data-s]");if(!b)return;size=b.dataset.s||null;try{size?localStorage.setItem("dl-size",size):localStorage.removeItem("dl-size")}catch{}
+  $("#sizes").querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",x===b));n=16;draw();if(size)document.getElementById("shop").scrollIntoView()});
+$("#colors").addEventListener("click",e=>{const b=e.target.closest("[data-c]");if(!b)return;color=b.dataset.c||null;$("#colors").querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",x===b));n=16;draw()});
+$("#q").addEventListener("input",()=>{n=16;if($("#q").value){only=false;$("#ph").setAttribute("aria-pressed","false")}draw()});
+$("#ph").addEventListener("click",e=>{only=!only;e.currentTarget.setAttribute("aria-pressed",only);draw()});
+$("#more").addEventListener("click",()=>{n+=16;draw()});
+$("#book").addEventListener("click",e=>{const b=e.target.closest(".it");if(b)open(b.dataset.f)});
+$("#rail").addEventListener("click",e=>{const b=e.target.closest(".slide");if(b)open(b.dataset.f)});
+const step=d=>{const r=$("#rail");r.scrollBy({left:d*r.clientWidth*.6,behavior:"smooth"})};
+$("#rn").addEventListener("click",()=>step(-1));$("#rp").addEventListener("click",()=>step(1));
+$("#pcl").addEventListener("click",e=>{const b=e.target.closest("[data-a]");if(!b)return;ci=+b.dataset.a;ii=0;paint()});
+$("#pth").addEventListener("click",e=>{const b=e.target.closest("[data-a]");if(!b)return;ci=+b.dataset.a;ii=+b.dataset.b;paint()});
+$("#pcta").addEventListener("click",async e=>{if(e.target.id!=="cp")return;try{await navigator.clipboard.writeText(cur.code);toast("اتنسخ "+cur.code)}catch{toast("الكود: "+cur.code)}});
+$("#pc").addEventListener("click",shut);$("#sbg").addEventListener("click",shut);
+document.addEventListener("keydown",e=>{if(!$("#sheet").classList.contains("on"))return;if(e.key==="Escape")shut()});
+$("#book").innerHTML='<div class="empty">بنجهّز الموديلات…</div>';
+fetch("data.json").then(r=>r.json()).then(d=>{D=d;init()}).catch(()=>{$("#book").innerHTML='<div class="empty">الموديلات ماحمّلتش. اعمل ريفريش.</div>'});
+}
+</script>
+</body>
+</html>
