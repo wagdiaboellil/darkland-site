@@ -66,6 +66,9 @@ h2{font-weight:800;font-size:clamp(26px,3.6vw,36px);line-height:1.15;margin:0 0 
 .it img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .4s}
 .it:hover img{transform:scale(1.04)}
 .it .ph{position:absolute;inset:0;display:grid;place-items:center;font:30px "Archivo Black";color:var(--mute);background:radial-gradient(circle at 30% 30%,var(--card),var(--soft))}
+.it .otg{position:absolute;top:10px;inset-inline-end:10px;font-size:12px;font-weight:700;background:var(--clay);color:#fff;padding:3px 10px;border-radius:999px}.it .ol{font-size:13px;color:var(--clay);font-weight:600}
+.nyo{background:var(--ink);color:var(--bg);border-radius:var(--r);padding:clamp(18px,3vw,28px);margin:0 0 22px;display:grid;gap:10px}.nyo h3{margin:0;font:clamp(20px,3vw,28px)/1.2 "Archivo Black",Alexandria,sans-serif}.nyo p{margin:0;opacity:.8;font-size:14px}.nyo ul{margin:0;padding:0;list-style:none;display:grid;gap:8px}.nyo li{border-inline-start:3px solid var(--clay);padding:4px 12px}.nyo .pill{justify-self:start;background:var(--clay);color:#fff}
+.poffer{background:var(--clay);color:#fff;border-radius:18px;padding:14px;display:grid;gap:6px}.poffer b{font:22px/1 "Archivo Black"}.poffer small{opacity:.85}
 .it .wait{position:absolute;top:10px;inset-inline-start:10px;font-size:12px;background:var(--card);padding:3px 10px;border-radius:999px}
 .it .row{display:flex;justify-content:space-between;align-items:center;gap:8px}
 .it b{font:20px/1 "Archivo Black"}
@@ -136,6 +139,7 @@ footer{padding:26px 0 90px;color:var(--mute);font-size:14px;text-align:center}
 <div class="railnav"><button id="rp" aria-label="اللي قبله">→</button><button id="rn" aria-label="اللي بعده">←</button></div>
 
 <section id="shop"><div class="w">
+  <div class="nyo" id="nyo" hidden></div>
   <h2>اختار لونك</h2>
   <p class="lead" id="lead">كل الموديلات اللي في الفرع دلوقتي.</p>
   <div class="colors" id="colors"></div>
@@ -175,6 +179,7 @@ footer{padding:26px 0 90px;color:var(--mute);font-size:14px;text-align:center}
     <div class="th" id="pth"></div>
     <div class="pin">
       <h3 id="pcode"></h3>
+      <div class="poffer" id="pny" hidden></div>
       <div class="offers" id="poff"></div>
       <p class="k" id="pcond"></p>
       <p class="k">الألوان</p><div class="cl" id="pcl"></div>
@@ -197,18 +202,20 @@ const cn=c=>c.split("-").map(t=>AR[t]||t).join(" و");
 const sw=c=>{const p=c.split("-").map(t=>HEX[t]||"#999");return p.length>1?`linear-gradient(135deg,${p[0]} 50%,${p[1]} 50%)`:p[0]};
 const egp=n=>n.toLocaleString("ar-EG")+" جنيه";
 const src=f=>"images/"+encodeURIComponent(f);
-let D={models:[]},size=null,color=null,only=true,n=16;
+let D={models:[]},size=null,color=null,only=true,n=16,OF=null,offOnly=false;
+const ofm=m=>OF&&OF.m[m.code];
+const ofLine=o=>o.k=="imp"?`القطعة بـ${egp(o.s)} · الاتنين ${egp(o.p)} للقطعة`:o.k=="pair"?`أي اتنين من العرض بـ${egp(o.x)}`:"";
 try{size=localStorage.getItem("dl-size")}catch{}
 const toast=t=>{const e=$("#toast");e.textContent=t;e.classList.add("on");clearTimeout(toast.t);toast.t=setTimeout(()=>e.classList.remove("on"),1800)};
 const pic=(m,c)=>{for(const k of m.colors)if((!c||k.c.split("-").includes(c))&&k.img.length)return k.img[0];return null};
 const fits=k=>(!size||k.s.includes(size))&&(!color||k.c.split("-").includes(color));
 function list(){const q=$("#q").value.trim().toUpperCase().replace(/\//g,"-");
-  return D.models.filter(m=>(!q||m.f.includes(q)||m.code.toUpperCase().includes(q))&&m.colors.some(fits)&&(!only||pic(m,color)))}
+  return D.models.filter(m=>(!offOnly||ofm(m))&&(!q||m.f.includes(q)||m.code.toUpperCase().includes(q))&&m.colors.some(fits)&&(!only||pic(m,color)))}
 function draw(){const L=list();
   $("#res").textContent=L.length?`${L.length} موديل`:"";
   $("#lead").textContent=size?`الموديلات اللي فيها مقاس ${size} في الفرع.`:"كل الموديلات اللي في الفرع دلوقتي.";
   $("#book").innerHTML=L.length?L.slice(0,n).map(m=>{const p=pic(m,color),ok=m.colors.filter(fits);
-    return `<button class="it" data-f="${esc(m.f)}"><div class="im">${p?`<img loading="lazy" src="${src(p)}" alt="${esc(m.code)}">`:`<span class="ph">${esc(m.code)}</span><span class="wait">الصورة جاية</span>`}</div><div class="row"><b>${esc(m.code)}</b><span class="dots">${ok.slice(0,5).map(k=>`<i style="background:${sw(k.c)}"></i>`).join("")}</span></div>${m.p?`<span class="pp"><b>${egp(m.p.a)}</b>${m.p.b>m.p.a?`<s>${egp(m.p.b)}</s>`:""}</span>`:""}<span class="s">${ok.length} لون${size?` بمقاس ${esc(size)}`:""}</span></button>`}).join(""):`<div class="empty">مفيش حاجة بالمقاس واللون دول دلوقتي. جرّب لون تاني.</div>`;
+    return `<button class="it" data-f="${esc(m.f)}"><div class="im">${p?`<img loading="lazy" src="${src(p)}" alt="${esc(m.code)}">`:`<span class="ph">${esc(m.code)}</span><span class="wait">الصورة جاية</span>`}${ofm(m)?'<span class="otg">عرض</span>':""}</div><div class="row"><b>${esc(m.code)}</b><span class="dots">${ok.slice(0,5).map(k=>`<i style="background:${sw(k.c)}"></i>`).join("")}</span></div>${m.p?`<span class="pp"><b>${egp(m.p.a)}</b>${m.p.b>m.p.a?`<s>${egp(m.p.b)}</s>`:""}</span>`:""}${ofm(m)?`<span class="ol">${ofLine(ofm(m))}</span>`:""}<span class="s">${ok.length} لون${size?` بمقاس ${esc(size)}`:""}</span></button>`}).join(""):`<div class="empty">مفيش حاجة بالمقاس واللون دول دلوقتي. جرّب لون تاني.</div>`;
   $("#more").hidden=L.length<=n;}
 function chips(){const S=new Set,C={};D.models.forEach(m=>m.colors.forEach(k=>{k.s.forEach(x=>S.add(x));k.c.split("-").forEach(x=>{if(AR[x])C[x]=(C[x]||0)+1})}));
   const ss=[...S].sort((a,b)=>a-b);if(size&&!ss.includes(size))size=null;
@@ -219,7 +226,11 @@ let cur,ci,ii;
 function open(f){cur=D.models.find(m=>m.f===f);if(!cur)return;ci=cur.colors.findIndex(k=>fits(k)&&k.img.length);if(ci<0)ci=Math.max(0,cur.colors.findIndex(k=>k.img.length));ii=0;paint();$("#sheet").classList.add("on");document.body.style.overflow="hidden";$("#pc").focus();history.replaceState(null,"","#m-"+cur.f)}
 function shut(){$("#sheet").classList.remove("on");document.body.style.overflow="";history.replaceState(null,""," ")}
 function paint(){const k=cur.colors[ci];$("#pcode").textContent=cur.code;
-  const P=cur.p;$("#poff").hidden=!P;$("#pcond").textContent="";if(P){let h=`<div><span>سعرك النهارده</span><b>${egp(P.a)}</b>${P.b>P.a?`<s>بدل ${egp(P.b)}</s>`:""}</div>`;
+  const O=ofm(cur);$("#pny").hidden=!O;if(O){const P=cur.p||{};let h="";
+    if(O.k=="imp")h=`<span>عرض رأس السنة على المستورد</span><b>القطعة بـ${egp(O.s)}</b><span>ولو خدت اتنين: القطعة بـ${egp(O.p)}، يعني الاتنين بـ${egp(O.p*2)}</span>${P.a?`<small>بدل ${egp(P.a)} للقطعة</small>`:""}`;
+    else if(O.k=="pair")h=`<span>عرض رأس السنة</span><b>أي اتنين من العرض بـ${egp(O.x)}</b>${P.a?`<small>القطعة لوحدها بـ${egp(P.a)}</small>`:""}`;
+    $("#pny").innerHTML=h+`<small>لحد الأحد 3 يناير أو لحد ما الكمية تخلص. مفيش خصم تاني فوق العرض.</small>`}
+  const P=cur.p;$("#poff").hidden=!P||!!O;$("#pcond").textContent="";if(P&&!O){let h=`<div><span>سعرك النهارده</span><b>${egp(P.a)}</b>${P.b>P.a?`<s>بدل ${egp(P.b)}</s>`:""}</div>`;
     h+=P.t&&P.t<P.a?`<div><span>لو خدت اتنين، القطعة بـ</span><b>${egp(P.t)}</b></div>`:"";
     h+=P.o&&P.o<P.a?`<div><span>لو اشتريت مننا قبل كده</span><b>${egp(P.o)}</b></div>`:"";
     $("#poff").innerHTML=h;$("#pcond").textContent=[P.o&&P.o<P.a&&P.c?"العميل القديم: "+P.c:"",P.n,P.e?"العرض ساري لحد "+P.e:""].filter(Boolean).join(" · ")}
@@ -229,7 +240,14 @@ function paint(){const k=cur.colors[ci];$("#pcode").textContent=cur.code;
   $("#pss").innerHTML=k.s.length?k.s.map(s=>`<span class="${s===size?"me":""}">${esc(s)}</span>`).join(""):`<p class="k">اسأل في الفرع</p>`;
   const msg=`عايز أسأل على ${cur.code} لون ${cn(k.c)}${size?" مقاس "+size:""}`;
   $("#pcta").innerHTML=(CONFIG.whatsapp?`<a class="pill" style="background:var(--clay);color:#fff" href="https://wa.me/${CONFIG.whatsapp}?text=${encodeURIComponent(msg)}">اسأل على واتساب</a> `:"")+`<button class="pill ${CONFIG.whatsapp?"l":""}" id="cp">انسخ الكود</button>`;}
-function init(){chips();rail();draw();$("#upd").textContent="آخر تحديث للمخزن: "+CONFIG.updated;
+function init(){if(OF){const c=OF.counts,g=OF.groups,L=[];
+    if(c.imp)L.push(`المستورد (${c.imp} موديل): خصم على القطعة لوحدها، وخصم أكبر لو خدت اتنين.`);
+    if(c["2_for_300"])L.push(`أي اتنين بـ300 جنيه من ${c["2_for_300"]} موديلات.`);
+    if(g.pairs&&g.pairs["450"])L.push(`${g.pairs["450"].join("، ")}: الاتنين بـ450 جنيه. اسأل عليه في الفرع.`);
+    if(g["1150"]){const t=g["1150"].tiers;L.push(`عرض الـ1,150 (${g["1150"].codes.join("، ")}): قطعة بـ${t[1]}، اتنين بـ${t[2]}، تلاتة بـ${t[3].toLocaleString("en")} جنيه. اسأل عليهم في الفرع.`)}
+    $("#nyo").innerHTML=`<h3>عروض رأس السنة</h3><p>لحد الأحد 3 يناير أو لحد ما الكمية تخلص. مفيش خصم تاني فوق العرض.</p><ul>${L.map(x=>`<li>${x}</li>`).join("")}</ul><button class="pill" id="nyb" aria-pressed="false">اعرض موديلات العرض بس</button>`;$("#nyo").hidden=false;
+    $("#nyb").addEventListener("click",e=>{offOnly=!offOnly;e.currentTarget.setAttribute("aria-pressed",offOnly);e.currentTarget.textContent=offOnly?"اعرض كل الموديلات":"اعرض موديلات العرض بس";if(offOnly){only=false;$("#ph").setAttribute("aria-pressed","false")}n=16;draw()})}
+  chips();rail();draw();$("#upd").textContent="آخر تحديث للمخزن: "+CONFIG.updated;
   if(CONFIG.whatsapp)$("#wa").innerHTML=`<a class="pill" style="background:var(--bg);color:var(--ink)" href="https://wa.me/${CONFIG.whatsapp}">كلّمنا واتساب</a>`;
   const h=location.hash;if(h.startsWith("#m-"))open(decodeURIComponent(h.slice(3)));}
 $("#sizes").addEventListener("click",e=>{const b=e.target.closest("[data-s]");if(!b)return;size=b.dataset.s||null;try{size?localStorage.setItem("dl-size",size):localStorage.removeItem("dl-size")}catch{}
@@ -248,7 +266,7 @@ $("#pcta").addEventListener("click",async e=>{if(e.target.id!=="cp")return;try{a
 $("#pc").addEventListener("click",shut);$("#sbg").addEventListener("click",shut);
 document.addEventListener("keydown",e=>{if(!$("#sheet").classList.contains("on"))return;if(e.key==="Escape")shut()});
 $("#book").innerHTML='<div class="empty">بنجهّز الموديلات…</div>';
-fetch("data.json").then(r=>r.json()).then(d=>{D=d;init()}).catch(()=>{$("#book").innerHTML='<div class="empty">الموديلات ماحمّلتش. اعمل ريفريش.</div>'});
+Promise.all([fetch("data.json").then(r=>r.json()),fetch("offers.json").then(r=>r.ok?r.json():null).catch(()=>null)]).then(([d,o])=>{D=d;if(o&&Date.now()<Date.parse(o.end))OF=o;init()}).catch(()=>{$("#book").innerHTML='<div class="empty">الموديلات ماحمّلتش. اعمل ريفريش.</div>'});
 }
 </script>
 </body>
