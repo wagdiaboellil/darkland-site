@@ -122,6 +122,16 @@ footer{padding:26px 0 90px;color:var(--mute);font-size:14px;text-align:center}
 .tabs a{color:var(--bg);text-decoration:none;font-size:13px;font-weight:600;min-height:44px;display:grid;place-items:center;padding:0 10px}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 </style>
+<script>
+/* Google Analytics: stays off until GA_ID is set (one property per brand) */
+var GA_ID="";
+window.trk=function(){};
+if(GA_ID){var s=document.createElement("script");s.async=1;s.src="https://www.googletagmanager.com/gtag/js?id="+GA_ID;document.head.appendChild(s);
+window.dataLayer=window.dataLayer||[];window.gtag=function(){dataLayer.push(arguments)};gtag("js",new Date());gtag("config",GA_ID);
+window.trk=function(n,p){try{gtag("event",n,p||{})}catch(e){}};
+document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest("a[href]");if(!a)return;var h=a.href;
+if(h.indexOf("wa.me/")>-1)trk("whatsapp_click",{model:(typeof cur!=="undefined"&&cur&&cur.code)||""});else if(h.indexOf("tel:")==0)trk("phone_click");else if(h.indexOf("maps.app.goo.gl")>-1||h.indexOf("google.com/maps")>-1)trk("map_click");},true);}
+</script>
 </head>
 <body>
 <header class="top"><div class="w">
@@ -227,7 +237,7 @@ function chips(){const S=new Set,C={};D.models.forEach(m=>m.colors.forEach(k=>{k
   $("#colors").innerHTML=`<button class="col" data-c="" aria-pressed="true"><b style="background:conic-gradient(#1b1b1b 0 25%,#fbfaf7 0 50%,#8d8f93 0 75%,#d8c4a0 0)"></b>الكل</button>`+Object.keys(C).sort((a,b)=>C[b]-C[a]).map(c=>`<button class="col" data-c="${c}" aria-pressed="false"><b style="background:${HEX[c]}"></b>${AR[c]}</button>`).join("");}
 function rail(){$("#rail").innerHTML=D.models.filter(m=>pic(m)).slice(0,10).map(m=>`<button class="slide" data-f="${esc(m.f)}"><img src="${src(pic(m))}" alt="${esc(m.code)}"><span>${esc(m.code)}<small>${m.colors.length} لون</small></span></button>`).join("")}
 let cur,ci,ii;
-function open(f){cur=D.models.find(m=>m.f===f);if(!cur)return;ci=cur.colors.findIndex(k=>fits(k)&&k.img.length);if(ci<0)ci=Math.max(0,cur.colors.findIndex(k=>k.img.length));ii=0;paint();$("#sheet").classList.add("on");document.body.style.overflow="hidden";$("#pc").focus();history.replaceState(null,"","#m-"+cur.f)}
+function open(f){cur=D.models.find(m=>m.f===f);if(!cur)return;trk("view_model",{model:cur.code});ci=cur.colors.findIndex(k=>fits(k)&&k.img.length);if(ci<0)ci=Math.max(0,cur.colors.findIndex(k=>k.img.length));ii=0;paint();$("#sheet").classList.add("on");document.body.style.overflow="hidden";$("#pc").focus();history.replaceState(null,"","#m-"+cur.f)}
 function shut(){$("#sheet").classList.remove("on");document.body.style.overflow="";history.replaceState(null,""," ")}
 function paint(){const k=cur.colors[ci];$("#pcode").textContent=cur.code;
   const O=ofm(cur);$("#pny").hidden=!O;if(O){const P=cur.p||{};let h="";
