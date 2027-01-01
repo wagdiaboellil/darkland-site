@@ -276,7 +276,7 @@ $("#pcta").addEventListener("click",async e=>{if(e.target.id!=="cp")return;try{a
 $("#pc").addEventListener("click",shut);$("#sbg").addEventListener("click",shut);
 document.addEventListener("keydown",e=>{if(!$("#sheet").classList.contains("on"))return;if(e.key==="Escape")shut()});
 $("#book").innerHTML='<div class="empty">بنجهّز الموديلات…</div>';
-Promise.all([fetch("data.json").then(r=>r.json()),fetch("offers.json").then(r=>r.ok?r.json():null).catch(()=>null)]).then(([d,o])=>{D=d;if(o&&Date.now()<Date.parse(o.end))OF=o;init()}).catch(()=>{$("#book").innerHTML='<div class="empty">الموديلات ماحمّلتش. اعمل ريفريش.</div>'});
+Promise.all([fetch("data.json").then(r=>r.json()),fetch("offers.json").then(r=>r.ok?r.json():null).catch(()=>null)]).then(([d,o])=>{D=d;D.models.forEach(m=>m.colors=m.colors.filter(c=>c.s.length));D.models=D.models.filter(m=>m.colors.length);if(o&&Date.now()<Date.parse(o.end))OF=o;init()}).catch(()=>{$("#book").innerHTML='<div class="empty">الموديلات ماحمّلتش. اعمل ريفريش.</div>'});
 }
 </script>
 </body>
